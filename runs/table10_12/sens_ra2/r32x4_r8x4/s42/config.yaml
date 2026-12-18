@@ -1,0 +1,29 @@
+task_id: t8t10/lscd_ra2/r32x4_r8x4/s42
+method: lskd_lscd
+pair:
+  name: r32x4_r8x4
+  teacher: resnet32x4
+  student: resnet8x4
+  teacher_ckpt: /home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth
+data:
+  root: /home/stt/ycm/LSCD/data/cifar100_hf
+  workers: 4
+train:
+  epochs: 240
+  batch_size: 64
+  lr: 0.05
+  seed: 42
+loss:
+  std: true
+  ce: 0.1
+  kd: 9.0
+  ra: 2
+  da: 0.1
+  kd_T: 2.0
+  ra_tau: 0.1
+  ra_mode: kl
+  da_parts: both
+  warmup_epochs: 0
+paths:
+  repo: /home/stt/ycm/LSCD/src/mdistiller
+protocol: LSKD recipe CE0.1/KD9/T2/std, 50k train + 10k test-as-val

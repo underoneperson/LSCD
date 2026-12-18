@@ -1,0 +1,47 @@
+{
+  "task_id": "t1t2fix/dist2/r32x4_shufflev2/s3407",
+  "method": "dist",
+  "pair": "r32x4_shufflev2",
+  "seed": 3407,
+  "epochs": 240,
+  "best_test_top1": 73.98,
+  "best_epoch": 232,
+  "last_test_top1": 73.83,
+  "config": {
+    "task_id": "t1t2fix/dist2/r32x4_shufflev2/s3407",
+    "method": "dist",
+    "pair": {
+      "name": "r32x4_shufflev2",
+      "teacher": "resnet32x4",
+      "student": "ShuffleV2",
+      "teacher_ckpt": "/home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth"
+    },
+    "data": {
+      "root": "/home/stt/ycm/LSCD/data/cifar100_hf",
+      "workers": 4
+    },
+    "train": {
+      "epochs": 240,
+      "batch_size": 64,
+      "lr": 0.01,
+      "seed": 3407
+    },
+    "loss": {
+      "ce": 1.0,
+      "kd": 0.0,
+      "dist": 2.0,
+      "tau": 1.0
+    },
+    "paths": {
+      "repo": "/home/stt/ycm/LSCD/src/mdistiller"
+    },
+    "protocol": "50k train / official 10k test as validation (paper protocol)"
+  },
+  "teacher": {
+    "name": "resnet32x4",
+    "ckpt": "/home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth",
+    "sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f"
+  },
+  "protocol": "50k train / official 10k test used as validation (paper protocol)",
+  "status": "completed"
+}

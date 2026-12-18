@@ -1,0 +1,22 @@
+task_id: t1t2/mlkd/r32x4_r8x4/s123
+method: mlkd
+pair:
+  name: r32x4_r8x4
+  teacher: resnet32x4
+  student: resnet8x4
+  teacher_ckpt: /home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth
+data:
+  root: /home/stt/ycm/LSCD/data/cifar100_hf
+  workers: 4
+train:
+  epochs: 240
+  batch_size: 64
+  lr: 0.05
+  seed: 123
+loss:
+  ce: 0.1
+  kd: 0.9
+  temp: 4.0
+paths:
+  repo: /home/stt/ycm/LSCD/src/mdistiller
+protocol: 50k train / official 10k test as validation (paper protocol)

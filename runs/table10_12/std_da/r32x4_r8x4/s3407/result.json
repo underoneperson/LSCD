@@ -1,0 +1,53 @@
+{
+  "task_id": "t8t10/lskd_da/r32x4_r8x4/s3407",
+  "method": "lskd_da",
+  "pair": "r32x4_r8x4",
+  "seed": 3407,
+  "epochs": 240,
+  "best_test_top1": 76.24,
+  "best_epoch": 182,
+  "last_test_top1": 75.71,
+  "config": {
+    "task_id": "t8t10/lskd_da/r32x4_r8x4/s3407",
+    "method": "lskd_da",
+    "pair": {
+      "name": "r32x4_r8x4",
+      "teacher": "resnet32x4",
+      "student": "resnet8x4",
+      "teacher_ckpt": "/home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth"
+    },
+    "data": {
+      "root": "/home/stt/ycm/LSCD/data/cifar100_hf",
+      "workers": 4
+    },
+    "train": {
+      "epochs": 240,
+      "batch_size": 64,
+      "lr": 0.05,
+      "seed": 3407
+    },
+    "loss": {
+      "std": true,
+      "ce": 0.1,
+      "kd": 9.0,
+      "ra": 0.0,
+      "da": 0.1,
+      "kd_T": 2.0,
+      "ra_tau": 0.1,
+      "ra_mode": "kl",
+      "da_parts": "both",
+      "warmup_epochs": 0
+    },
+    "paths": {
+      "repo": "/home/stt/ycm/LSCD/src/mdistiller"
+    },
+    "protocol": "LSKD recipe CE0.1/KD9/T2/std, 50k train + 10k test-as-val"
+  },
+  "teacher": {
+    "name": "resnet32x4",
+    "ckpt": "/home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth",
+    "sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f"
+  },
+  "protocol": "50k train / official 10k test used as validation (paper protocol)",
+  "status": "completed"
+}

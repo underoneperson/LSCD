@@ -1,0 +1,22 @@
+task_id: t1t2x/kd/r32x4_shufflev2/s3407
+method: kd
+pair:
+  name: r32x4_shufflev2
+  teacher: resnet32x4
+  student: ShuffleV2
+  teacher_ckpt: /home/stt/ycm/LSCD/src/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth
+data:
+  root: /home/stt/ycm/LSCD/data/cifar100_hf
+  workers: 4
+train:
+  epochs: 240
+  batch_size: 64
+  lr: 0.01
+  seed: 3407
+loss:
+  ce: 1.0
+  kd: 1.0
+  temp: 4.0
+paths:
+  repo: /home/stt/ycm/LSCD/src/mdistiller
+protocol: 50k train / official 10k test as validation (paper protocol)
